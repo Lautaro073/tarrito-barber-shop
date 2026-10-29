@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const source = await readFile(new URL('../src/lib/availability-policy.ts', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } });
-const { transition, availability, argentinaClock, availabilityMessage, ARGENTINA_TIME_ZONE } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+const { transition, availability, argentinaClock, availabilityMessage, bookableSlots, ARGENTINA_TIME_ZONE } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 const state = (remaining, enabled = true) => ({ remaining, enabled });
 
 test('only the four intended transitions produce events', () => {
@@ -51,6 +51,14 @@ test('today excludes starts within 30 minutes and uses Argentina calendar day', 
   assert.equal(argentinaClock(new Date('2026-09-08T01:00:00Z')).date, '2026-09-07');
   assert.equal(availability('2026-09-07', schedules, [40], [], new Date('2026-09-07T13:10:00Z')).remaining, 1);
   assert.equal(availability('2026-09-07', schedules, [40], [], new Date('2026-09-08T13:00:00Z')).enabled, false);
+});
+
+test('booking slots never include a time before the configured opening', () => {
+  const thursday = [{ dia: 'Jueves', activo: true, franjas: [{ horaInicio: '14:00', horaFin: '21:00' }] }];
+  const slots = bookableSlots?.('2026-10-29', thursday, 40, new Date('2026-10-29T12:00:00Z'));
+
+  assert.equal(slots?.includes('13:00'), false);
+  assert.equal(slots?.[0], '14:00');
 });
 
 test('message identifies the date and reopening clearly', () => {

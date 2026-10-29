@@ -4,6 +4,7 @@ import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'fire
 import { sendEmail, BARBER_EMAIL } from '@/lib/email-config';
 import { multipleTurnosEmail } from '@/lib/email-templates';
 import { seedAvailability, notifyAvailability } from '@/lib/availability-notifications';
+import { bookableSlots, type ScheduleDay } from '@/lib/availability-policy';
 
 export async function POST(request: NextRequest) {
   try {
@@ -33,8 +34,24 @@ export async function POST(request: NextRequest) {
     const serviciosSnapshot = await getDocs(serviciosRef);
     const serviciosMap = new Map();
     serviciosSnapshot.docs.forEach(doc => {
-      serviciosMap.set(doc.id, `${doc.data().icono} ${doc.data().nombre}`);
+      serviciosMap.set(doc.id, doc.data());
     });
+
+    const horariosSnapshot = await getDocs(collection(db, 'horarios'));
+    const horarios = (horariosSnapshot.docs[0]?.data().horarios || []) as ScheduleDay[];
+    for (const cita of citas) {
+      const servicio = serviciosMap.get(cita.servicioId);
+      const fechaStr = new Date(cita.fecha).toISOString().split('T')[0];
+      const horariosValidos = servicio?.activo
+        ? bookableSlots(fechaStr, horarios, Number(servicio.duracionMinutos))
+        : [];
+      if (!horariosValidos.includes(cita.hora)) {
+        return NextResponse.json(
+          { error: 'Uno de los horarios ya no está disponible. Por favor elegí otros turnos.', code: 'HORARIO_NO_DISPONIBLE' },
+          { status: 409 }
+        );
+      }
+    }
 
     // Verificar disponibilidad de todos los horarios antes de crear cualquiera
     const citasRef = collection(db, 'citas');
@@ -92,7 +109,9 @@ export async function POST(request: NextRequest) {
 
       citasCreadas.push({
         id: citaRef.id,
-        servicio: serviciosMap.get(cita.servicioId) || 'Servicio',
+        servicio: serviciosMap.has(cita.servicioId)
+          ? `${serviciosMap.get(cita.servicioId).icono} ${serviciosMap.get(cita.servicioId).nombre}`
+          : 'Servicio',
         fecha: cita.fecha,
         hora: cita.hora
       });

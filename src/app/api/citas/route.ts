@@ -4,6 +4,7 @@ import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'fire
 import { sendEmail, BARBER_EMAIL } from '@/lib/email-config';
 import { nuevoTurnoEmail } from '@/lib/email-templates';
 import { seedAvailability, notifyAvailability } from '@/lib/availability-notifications';
+import { bookableSlots, type ScheduleDay } from '@/lib/availability-policy';
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,10 +23,22 @@ export async function POST(request: NextRequest) {
     const serviciosRef = collection(db, 'servicios');
     const serviciosSnapshot = await getDocs(serviciosRef);
     const servicio = serviciosSnapshot.docs.find(doc => doc.id === servicioId);
+    if (!servicio || !servicio.data().activo) {
+      return NextResponse.json({ error: 'El servicio seleccionado no está disponible' }, { status: 400 });
+    }
     const servicioNombre = servicio ? `${servicio.data().icono} ${servicio.data().nombre}` : 'Servicio';
 
     // 🔒 VERIFICACIÓN CRÍTICA: Comprobar si el horario YA está ocupado (race condition)
     const fechaStr = new Date(fecha).toISOString().split('T')[0];
+    const horariosSnapshot = await getDocs(collection(db, 'horarios'));
+    const horarios = (horariosSnapshot.docs[0]?.data().horarios || []) as ScheduleDay[];
+    const horariosValidos = bookableSlots(fechaStr, horarios, Number(servicio.data().duracionMinutos));
+    if (!horariosValidos.includes(hora)) {
+      return NextResponse.json(
+        { error: 'Ese horario no está disponible. Por favor elegí otro turno.', code: 'HORARIO_NO_DISPONIBLE' },
+        { status: 409 }
+      );
+    }
     const citasRef = collection(db, 'citas');
     const q = query(
       citasRef,
@@ -123,11 +136,8 @@ export async function GET(request: NextRequest) {
 
     // Filtrar solo citas que no están canceladas (para liberar horarios cancelados)
     const citas = querySnapshot.docs
-      .map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }) as any)
-      .filter((cita: any) => cita.estado !== 'cancelado');
+      .filter(doc => doc.data().estado !== 'cancelado')
+      .map(doc => ({ id: doc.id, ...doc.data() }));
 
     return NextResponse.json({ citas }, { status: 200 });
   } catch (error) {
