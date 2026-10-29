@@ -76,16 +76,31 @@ export default function ServiceSelector() {
     }, [searchParams]);
 
     useEffect(() => {
-        const cargarConfiguracion = async () => {
+        let active = true;
+
+        const cargarConfiguracion = async (limpiarSeleccion = false) => {
             try {
-                const response = await fetch('/api/horarios');
+                const response = await fetch('/api/horarios', { cache: 'no-store' });
+                if (!response.ok) throw new Error('No se pudo cargar la configuración de horarios');
                 const data = await response.json();
+                if (!active) return;
                 setConfiguracionHorarios(data.horarios);
+                if (limpiarSeleccion) setSelectedTimes({});
             } catch (error) {
                 console.error('Error al cargar configuración:', error);
             }
         };
-        cargarConfiguracion();
+
+        const actualizarAlVolver = () => {
+            if (document.visibilityState === 'visible') void cargarConfiguracion(true);
+        };
+
+        void cargarConfiguracion();
+        document.addEventListener('visibilitychange', actualizarAlVolver);
+        return () => {
+            active = false;
+            document.removeEventListener('visibilitychange', actualizarAlVolver);
+        };
     }, []);
 
     useEffect(() => {
@@ -115,7 +130,7 @@ export default function ServiceSelector() {
 
         try {
             const fechaStr = fecha.toISOString().split('T')[0];
-            const response = await fetch(`/api/citas?fecha=${fechaStr}`);
+            const response = await fetch(`/api/citas?fecha=${fechaStr}`, { cache: 'no-store' });
             const data = await response.json();
             const horariosOcupados = data.citas?.map((cita: any) => cita.hora) || [];
             let horariosLibres = horariosGenerados.filter(h => !horariosOcupados.includes(h));
