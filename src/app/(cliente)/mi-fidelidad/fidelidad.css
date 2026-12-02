@@ -18,6 +18,7 @@
 .fid-leather {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     border-radius: 18px;
     background: #1c1917;
     border: 0;
@@ -27,7 +28,8 @@
 /* Poste de barbero */
 .fid-pole {
     height: 14px;
-    background: linear-gradient(-45deg, var(--fid-red) 0 12.5%, #f6efe0 12.5% 25%, var(--fid-navy) 25% 37.5%, #f6efe0 37.5% 50%, var(--fid-red) 50% 62.5%, #f6efe0 62.5% 75%, var(--fid-navy) 75% 87.5%, #f6efe0 87.5% 100%);
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(-45deg, #f6efe0 calc(6.25% - 0.6px), var(--fid-red) calc(6.25% + 0.6px) calc(18.75% - 0.6px), #f6efe0 calc(18.75% + 0.6px) calc(31.25% - 0.6px), var(--fid-navy) calc(31.25% + 0.6px) calc(43.75% - 0.6px), #f6efe0 calc(43.75% + 0.6px) calc(56.25% - 0.6px), var(--fid-red) calc(56.25% + 0.6px) calc(68.75% - 0.6px), #f6efe0 calc(68.75% + 0.6px) calc(81.25% - 0.6px), var(--fid-navy) calc(81.25% + 0.6px) calc(93.75% - 0.6px), #f6efe0 calc(93.75% + 0.6px));
     background-size: 80px 80px;
     animation: fid-pole 2.4s linear infinite;
 }
@@ -41,7 +43,7 @@
     height: 56px;
     margin: 0 auto 14px;
     border-radius: 11px;
-    background: linear-gradient(-45deg, var(--fid-red) 0 12.5%, #f6efe0 12.5% 25%, var(--fid-navy) 25% 37.5%, #f6efe0 37.5% 50%, var(--fid-red) 50% 62.5%, #f6efe0 62.5% 75%, var(--fid-navy) 75% 87.5%, #f6efe0 87.5% 100%);
+    background: linear-gradient(-45deg, #f6efe0 calc(6.25% - 0.5px), var(--fid-red) calc(6.25% + 0.5px) calc(18.75% - 0.5px), #f6efe0 calc(18.75% + 0.5px) calc(31.25% - 0.5px), var(--fid-navy) calc(31.25% + 0.5px) calc(43.75% - 0.5px), #f6efe0 calc(43.75% + 0.5px) calc(56.25% - 0.5px), var(--fid-red) calc(56.25% + 0.5px) calc(68.75% - 0.5px), #f6efe0 calc(68.75% + 0.5px) calc(81.25% - 0.5px), var(--fid-navy) calc(81.25% + 0.5px) calc(93.75% - 0.5px), #f6efe0 calc(93.75% + 0.5px));
     background-size: 44px 44px;
     box-shadow: 0 0 0 2px var(--fid-cream-dim);
     animation: fid-pole-v 1s linear infinite;
