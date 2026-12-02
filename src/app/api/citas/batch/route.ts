@@ -4,6 +4,7 @@ import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'fire
 import { sendEmail, BARBER_EMAIL } from '@/lib/email-config';
 import { multipleTurnosEmail } from '@/lib/email-templates';
 import { seedAvailability, notifyAvailability } from '@/lib/availability-notifications';
+import { claveTelefono } from '@/lib/credencial-progreso';
 import { bookableSlots, type ScheduleDay } from '@/lib/availability-policy';
 
 export async function POST(request: NextRequest) {
@@ -104,6 +105,7 @@ export async function POST(request: NextRequest) {
         email: cita.email || null,
         cantidadPersonas: cantidadPersonas || 1,
         estado: 'pendiente',
+        credencialTelefono: claveTelefono(cita.telefono),
         createdAt: serverTimestamp(),
       });
 

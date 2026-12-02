@@ -1,0 +1,200 @@
+/* Tarjeta de fidelidad: siempre "cuero oscuro + papel crema", en ambos temas */
+.fid-root,
+.fid-dialog {
+    --fid-red: #b3202a;
+    --fid-red-dark: #7d141c;
+    --fid-cream: #f3e9d2;
+    --fid-cream-dim: #cdbf9f;
+    --fid-gold: #d4ab4f;
+    --fid-navy: #1f3a68;
+    --fid-ink: #181412;
+}
+.fid-root {
+    max-width: 420px;
+    margin: 0 auto;
+    color: var(--fid-cream);
+}
+
+.fid-leather {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #1c1917;
+    border: 0;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Poste de barbero */
+.fid-pole {
+    height: 14px;
+    background: linear-gradient(-45deg, var(--fid-red) 0 12.5%, #f6efe0 12.5% 25%, var(--fid-navy) 25% 37.5%, #f6efe0 37.5% 50%, var(--fid-red) 50% 62.5%, #f6efe0 62.5% 75%, var(--fid-navy) 75% 87.5%, #f6efe0 87.5% 100%);
+    background-size: 80px 80px;
+    animation: fid-pole 2.4s linear infinite;
+}
+@keyframes fid-pole {
+    from { background-position: 0 0; }
+    to { background-position: 80px 0; }
+}
+.fid-pole-mini {
+    display: block;
+    width: 22px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 11px;
+    background: linear-gradient(-45deg, var(--fid-red) 0 12.5%, #f6efe0 12.5% 25%, var(--fid-navy) 25% 37.5%, #f6efe0 37.5% 50%, var(--fid-red) 50% 62.5%, #f6efe0 62.5% 75%, var(--fid-navy) 75% 87.5%, #f6efe0 87.5% 100%);
+    background-size: 44px 44px;
+    box-shadow: 0 0 0 2px var(--fid-cream-dim);
+    animation: fid-pole-v 1s linear infinite;
+}
+@keyframes fid-pole-v {
+    from { background-position: 0 0; }
+    to { background-position: 0 44px; }
+}
+
+.fid-head { padding: 20px 20px 16px; text-align: center; }
+.fid-logo {
+    display: block;
+    width: 112px;
+    height: auto;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    /* el PNG tiene letras transparentes: fondo blanco 2px adentro del borde del medallón */
+    background: radial-gradient(circle closest-side, #fff calc(100% - 2px), transparent 100%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+.fid-kicker { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--fid-cream-dim); }
+.fid-name {
+    margin: 14px 0 2px;
+    font-size: clamp(1.6rem, 8vw, 2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+.fid-meta { font-size: 0.85rem; color: var(--fid-cream-dim); overflow-wrap: anywhere; }
+.fid-since { margin-top: 10px; font-style: italic; font-size: 0.9rem; color: var(--fid-cream-dim); }
+
+/* Papel */
+.fid-paper {
+    margin: 0 14px 16px;
+    padding: 18px 14px 16px;
+    border-radius: 12px;
+    color: #fff;
+    background: radial-gradient(90% 60% at 10% 0%, rgba(255, 255, 255, 0.06), transparent 70%), #0b0a09;
+}
+.fid-benefit { text-align: center; font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+.fid-count { text-align: center; margin-top: 12px; font-size: 0.9rem; color: #d6d3d1; }
+
+.fid-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.fid-slot {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+.fid-empty { border: 2px dashed #a8a29e; color: #a8a29e; }
+.fid-empty svg { opacity: 0.6; }
+.fid-stamp {
+    --r: 0deg;
+    color: var(--fid-cream);
+    transform: rotate(var(--r));
+    border-radius: 52% 48% 50% 50% / 49% 52% 48% 51%;
+    background: radial-gradient(circle at 40% 35%, #c42a35 0%, var(--fid-red) 55%, var(--fid-red-dark) 100%);
+    box-shadow: inset 0 0 0 2px rgba(243, 233, 210, 0.35), inset 0 0 0 4px var(--fid-red), 0 0 0 1.5px rgba(125, 20, 28, 0.55), 1px 2px 3px rgba(125, 20, 28, 0.35);
+}
+.fid-reward-slot.fid-stamp {
+    border: 0;
+    background: radial-gradient(circle at 40% 35%, #fff3c9, #e3bd63 55%, #b88a2c);
+    color: #4a3205;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 1.5px #9c7620, 1px 2px 5px rgba(120, 85, 20, 0.5);
+}
+.fid-won .fid-reward-slot.fid-stamp { overflow: hidden; }
+.fid-won .fid-reward-slot.fid-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+    background-size: 250% 100%;
+    animation: fid-shimmer 2.2s ease-in-out infinite;
+    animation-delay: var(--end, 0ms);
+}
+@keyframes fid-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+}
+
+/* Sello nuevo: golpe de goma */
+.fid-new { animation: fid-press 0.7s cubic-bezier(0.3, 0.7, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+.fid-new::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 3px solid var(--fid-red);
+    opacity: 0;
+    animation: fid-ring 0.7s ease-out both;
+    animation-delay: calc(var(--d, 0ms) + 0.28s);
+    pointer-events: none;
+}
+.fid-reward-slot.fid-new::after { border-color: var(--fid-gold); }
+@keyframes fid-press {
+    0% { transform: rotate(calc(var(--r) + 28deg)) scale(1.8); opacity: 0; }
+    40% { transform: rotate(calc(var(--r) + 4deg)) scale(0.9); opacity: 1; }
+    65% { transform: rotate(var(--r)) scale(1.05); }
+    100% { transform: rotate(var(--r)) scale(1); opacity: 1; }
+}
+@keyframes fid-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Confeti de barbería */
+.fid-fall {
+    position: absolute;
+    top: -24px;
+    pointer-events: none;
+    animation: fid-fall 2.2s ease-in both;
+    animation-delay: var(--d);
+}
+@keyframes fid-fall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(520px) rotate(var(--rot)); opacity: 0; }
+}
+
+/* Estados */
+.fid-state { padding: 28px 20px; text-align: center; color: var(--fid-cream); }
+.fid-state p { margin-bottom: 14px; }
+.fid-btn {
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--fid-cream);
+    background: var(--fid-red);
+    border: 1px solid rgba(243, 233, 210, 0.4);
+}
+.fid-btn:hover { background: #c42a35; }
+.fid-btn:focus-visible { outline: 2px solid var(--fid-cream); outline-offset: 3px; }
+.fid-error { color: #ffb4a8; }
+
+/* Formulario de alta sobre cuero */
+.fid-form label { color: var(--fid-cream); }
+.fid-form input {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(243, 233, 210, 0.3);
+    color: var(--fid-cream);
+}
+.fid-form input::placeholder { color: rgba(243, 233, 210, 0.45); }
+.fid-form input:focus-visible { border-color: var(--fid-cream); box-shadow: 0 0 0 3px rgba(243, 233, 210, 0.3); }
+.fid-form [role='alert'] { color: #ffb4a8; }
+.fid-form button[type='submit'] { background: var(--fid-red); color: var(--fid-cream); min-height: 44px; }
+.fid-form button[type='submit']:hover { background: #c42a35; }
+
+.fid-dialog { text-align: center; }
+.fid-dialog-gift { margin: 0 auto; width: 84px; height: 84px; padding: 18px; border-radius: 50%; color: #f3e9d2; background: radial-gradient(circle at 40% 35%, #c42a35, #7d141c); }
+
+@media (prefers-reduced-motion: reduce) {
+    .fid-pole, .fid-pole-mini, .fid-new, .fid-new::after, .fid-fall, .fid-won .fid-reward-slot.fid-stamp::before { animation: none !important; }
+    .fid-fall { display: none; }
+}

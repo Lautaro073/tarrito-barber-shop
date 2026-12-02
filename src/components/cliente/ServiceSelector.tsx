@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { AlertCircle, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { es } from 'date-fns/locale';
 import { getServicios } from '@/lib/servicios-cache';
+import { leerCredencial } from '@/lib/credencial';
 
 interface Servicio {
     id: string;
@@ -49,6 +50,17 @@ export default function ServiceSelector() {
     const [fechaActiva, setFechaActiva] = useState<Date | null>(null);
     const [nombre, setNombre] = useState('');
     const [telefono, setTelefono] = useState('');
+    const [usaCredencial, setUsaCredencial] = useState(false);
+    const [editandoDatos, setEditandoDatos] = useState(false);
+
+    useEffect(() => {
+        const c = leerCredencial();
+        if (c) {
+            setNombre(c.nombre);
+            setTelefono(c.telefono);
+            setUsaCredencial(true);
+        }
+    }, []);
     const [cantidadPersonas, setCantidadPersonas] = useState('1');
     const [horariosDisponiblesPorFecha, setHorariosDisponiblesPorFecha] = useState<{ [key: string]: string[] }>({});
     const [configuracionHorarios, setConfiguracionHorarios] = useState<any>(null);
@@ -664,6 +676,20 @@ export default function ServiceSelector() {
                     <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-3 sm:mb-4">3. Tus datos</h2>
                     <Card className="p-4 sm:p-6">
                         <div className="space-y-4">
+                            {usaCredencial && !editandoDatos ? (
+                                <div className="flex items-center justify-between gap-2 text-sm">
+                                    <p>Reservás como <strong>{nombre}</strong> · {telefono}</p>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => { setEditandoDatos(true); setUsaCredencial(false); }}
+                                    >
+                                        Cambiar
+                                    </Button>
+                                </div>
+                            ) : (
+                                <>
                             <div>
                                 <Label htmlFor="nombre">Nombre completo</Label>
                                 <Input
@@ -689,6 +715,8 @@ export default function ServiceSelector() {
                                     required
                                 />
                             </div>
+                                </>
+                            )}
                             <div>
                                 <Label htmlFor="cantidadPersonas">¿Cuántas personas van? 👥</Label>
                                 <Input

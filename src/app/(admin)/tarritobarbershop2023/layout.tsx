@@ -22,6 +22,7 @@ export default function AdminLayout({
                             <a href="/tarritobarbershop2023/dashboard" className="text-sm hover:text-primary whitespace-nowrap">Dashboard</a>
                             <a href="/tarritobarbershop2023/horarios" className="text-sm hover:text-primary whitespace-nowrap">Horarios</a>
                             <a href="/tarritobarbershop2023/servicios" className="text-sm hover:text-primary whitespace-nowrap">Servicios</a>
+                            <a href="/tarritobarbershop2023/fidelidad" className="text-sm hover:text-primary whitespace-nowrap">Fidelidad</a>
                             <a href="/tarritobarbershop2023/turnos" className="text-sm hover:text-primary whitespace-nowrap">Turnos</a>
                             <a href="/tarritobarbershop2023/estadisticas" className="text-sm hover:text-primary whitespace-nowrap">Estadísticas</a>
                         </nav>
